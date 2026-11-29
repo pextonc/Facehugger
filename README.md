@@ -29,13 +29,11 @@ Connect to the node over the chosen SSH port and verify access before closing yo
 
 ### 02-setup-github.sh
 
-Sets up outbound GitHub SSH access and clones a repo.
+Sets up outbound GitHub SSH access.
 
 - Installs Git and OpenSSH-Client
 - Configures SSH to connect to GitHub over port 443
 - Generates an Ed25519 SSH key and provides instructions for adding it to GitHub
-- Tests SSH auth before proceeding
-- Prompts for a GitHub repository in OWNER/REPO.git format and clones it locally
 
 Configure GitHub access (run as your normal sudo-capable administrator, not as root):
 
@@ -44,4 +42,20 @@ chmod +x 02-setup-github.sh
 ./02-setup-github.sh
 ```
 
-Follow the prompts to add your public SSH key to GitHub, verify auth, and clone your repo.
+Follow the prompts to add your public SSH key to GitHub.
+
+### 03-test-and-clone.sh
+
+Clones private repo.
+
+- Tests SSH auth before proceeding
+- Prompts for a GitHub repository in OWNER/REPO.git format and clones it locally
+
+Clone private repo (run as your normal sudo-capable administrator, not as root):
+
+```bash
+chmod +x 03-test-and-clone.sh
+./03-test-and-clone.sh
+```
+
+Verify auth, and clone your repo.
