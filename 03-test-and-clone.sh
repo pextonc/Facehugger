@@ -1,3 +1,12 @@
+#!/bin/bash
+set -Eeuo pipefail
+echo
+echo
+if [[ "$EUID" -eq 0 ]]; then
+    echo "ERROR: Run this script as your normal sudo-capable administrator, not as root or using sudo."
+    exit 1
+fi
+echo
 echo "Testing authentication..."
 echo
 SSH_OUTPUT=$(ssh -T git@github.com 2>&1) || true
