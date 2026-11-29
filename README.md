@@ -13,6 +13,7 @@ Run the scripts in order -
 Sets up SSHd on the Ubuntu node.
 
 - Installs OpenSSH-Server
+- Creates a new sudo-capable user for initial SSH
 - Configures SSH to listen on a chosen port
 - Disables root SSH login
 - Validates the SSH config before applying it
