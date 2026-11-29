@@ -24,7 +24,7 @@ echo "OpenSSH version:"
 sshd -V 2>&1 || true
 echo
 echo
-read -r -p "Enter username for SSH: " NEW_USER
+read -r -p "Enter new user for SSH access: " NEW_USER
 if [[ -z "$NEW_USER" ]]; then
     echo "ERROR: Username cannot be empty."
     exit 1
