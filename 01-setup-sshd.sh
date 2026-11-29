@@ -24,6 +24,18 @@ echo "OpenSSH version:"
 sshd -V 2>&1 || true
 echo
 echo
+read -r -p "Enter username for SSH: " NEW_USER
+if [[ -z "$NEW_USER" ]]; then
+    echo "ERROR: Username cannot be empty."
+    exit 1
+fi
+
+echo
+echo "Creating $NEW_USER user for SSH..."
+adduser "$NEW_USER"
+usermod -aG sudo "$NEW_USER"
+echo
+echo
 echo "Preparing SSH runtime directory..."
 install -d -m 0755 -o root -g root /run/sshd
 echo
